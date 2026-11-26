@@ -9,7 +9,7 @@ This repository contains the full cloud-computing scripts, multi-sensor feature 
 * **RStudio Core Engine:** Calmly executes a 5-fold spatially blocked Leave-One-Transect-Out (LOTO) cross-validation scheme to entirely eliminate neighborhood data-leakage bias.
 * **Explainable AI (XAI):** Contrasts Random Forest MDI vectors against native Gradient Boosted XGBoost SHAP matrices.
 
-## 🛠️ Execution Instuctions
+## 🛠️ Execution Instructions
 1. Open and run the scripts in `1_GEE_JavaScript_Scripts/` inside your Google Earth Engine Code Editor to build the 10 m multi-sensor covariate grid.
 2. Ingest the extracted matrices into RStudio and execute `2_RStudio_ML_Scripts/rf_vs_xgboost_regression.R` to evaluate cross-validation errors.
 3. Track algorithmic transparency and variable contributions via `2_RStudio_ML_Scripts/shap_xai_feature_attribution.R`.
