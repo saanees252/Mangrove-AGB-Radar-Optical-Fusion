@@ -16,7 +16,7 @@ var dem = ee.Image('USGS/SRTMGL1_003').clip(geometry_clean).rename('Elevation');
 var slope = ee.Terrain.slope(dem).rename('Slope');
 var aspect = ee.Terrain.aspect(dem).rename('Aspect');
 
-// Complete Variable Matrix from Alidin et al. (2026) Framework
+// Complete Variable Matrix
 var bandList = [
   'B2','B3','B4','B5','B6','B7','B8','B8A','B11','B12',
   'NDVI','NDRE','NDMI','MNDWI','SAVI','CMRI',
@@ -150,7 +150,7 @@ var biomassMap2026 = dataObj2026.stack.classify(productionRegressor).updateMask(
 var lossEpoch1 = biomassMap2020.subtract(biomassMap2015).rename('Loss_2015_2020');
 var lossEpoch2 = biomassMap2026.subtract(biomassMap2021).rename('Loss_2021_2026');
 
-// 9. INTERACTIVE INTERFACE DISPLAY (All 5 standalone layers load perfectly here)
+// 9. INTERACTIVE INTERFACE DISPLAY 
 var forestGreenPalette = ['#ffffff','#f7fcf5','#e5f5e0','#a1d99b','#41ab5d','#238b45','#00441b'];
 var carbonLossPalette = ['#990000','#d7301f','#ef6548','#fdbb84','#fdd49e','#fef0d9'];
 
@@ -163,7 +163,7 @@ Map.addLayer(lossEpoch2, {min: -150, max: 0, palette: carbonLossPalette}, 'Raste
 var targetCRS = 'EPSG:4326';
 
 // 1. BOUNDING GEOMETRY (Drawn precisely to enclose all 54 Sungai Santi plots)
-// Keep only this declaration at the top of your script:
+
 var geometry_clean = geometry.geometry();
 
 Map.centerObject(geometry_clean, 13);
@@ -180,7 +180,7 @@ var dem = ee.Image('USGS/SRTMGL1_003').clip(geometry_clean).rename('Elevation');
 var slope = ee.Terrain.slope(dem).rename('Slope');
 var aspect = ee.Terrain.aspect(dem).rename('Aspect');
 
-// Complete Variable Matrix from Alidin et al. (2026) Framework
+// Complete Variable Matrix
 var bandList = [
   'B2','B3','B4','B5','B6','B7','B8','B8A','B11','B12',
   'NDVI','NDRE','NDMI','MNDWI','SAVI','CMRI',
@@ -388,7 +388,7 @@ var dem = ee.Image('USGS/SRTMGL1_003').clip(geometry_clean).rename('Elevation');
 var slope = ee.Terrain.slope(dem).rename('Slope');
 var aspect = ee.Terrain.aspect(dem).rename('Aspect');
 
-// Complete Variable Matrix from Alidin et al. (2026) Framework
+// Complete Variable Matrix
 var bandList = [
   'B2','B3','B4','B5','B6','B7','B8','B8A','B11','B12',
   'NDVI','NDRE','NDMI','MNDWI','SAVI','CMRI',
