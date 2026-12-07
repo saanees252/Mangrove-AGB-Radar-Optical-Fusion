@@ -29,7 +29,7 @@ pub_theme <- theme_bw(base_size = 15, base_family = font_fam) +
     panel.border = element_rect(color = "black", linewidth = 0.9)
   )
 
-# --- FIGURE 4: Grouped 5-Fold Residual Distribution (600 DPI, Times New Roman) ---
+# --- FIGURE 4: Grouped 5-Fold Residual Distribution ---
 fig4_df <- ledger %>%
   select(Plot_ID, Block, RF_Residual, XGB_Residual) %>%
   pivot_longer(cols = c(RF_Residual, XGB_Residual), names_to = "Model", values_to = "Residual") %>%
@@ -52,7 +52,7 @@ p4 <- ggplot(fig4_df, aes(x = Block, y = Residual, fill = Model)) +
 
 ggsave("Fig4_Revised_Residuals_600dpi.png", p4, width = 9.0, height = 5.8, dpi = 600)
 
-# --- FIGURE 5: Observed vs. Out-of-Fold Predicted AGB (600 DPI, Times New Roman) ---
+# --- FIGURE 5: Observed vs. Out-of-Fold Predicted AGB  ---
 p5 <- ggplot(ledger, aes(x = AGB_Actual, y = RF_Pred)) +
   geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "grey40", linewidth = 0.8) +
   geom_point(color = "#1b9e77", size = 3.6, alpha = 0.9) +
@@ -66,7 +66,7 @@ p5 <- ggplot(ledger, aes(x = AGB_Actual, y = RF_Pred)) +
 
 ggsave("Fig5_Revised_Scatter_600dpi.png", p5, width = 8.5, height = 6.0, dpi = 600)
 
-# --- FIGURE 12: Consistent XAI Attribution (600 DPI, Times New Roman) ---
+# --- FIGURE 12: Consistent XAI Attribution  ---
 all_vars <- c("B2","B3","B4","B5","B6","B7","B8","B8A","B11","B12",
               "NDVI","NDRE","NDMI","MNDWI","SAVI","CMRI",
               "VV","VH","VHdB","VV_VH_Ratio","log_VV","log_VH",
