@@ -11,7 +11,7 @@ function maskS2(img) {
 }
 
 // =========================================================================
-// 1. EXACT ACQUISITION WINDOWS & SCENE COUNTS (Processing Cutoff: May 31, 2026)
+// 1. EXACT ACQUISITION WINDOWS & SCENE COUNTS 
 // =========================================================================
 var s2_2015_col = ee.ImageCollection('COPERNICUS/S2_HARMONIZED')
   .filterBounds(studyArea).filterDate('2015-06-23', '2015-12-31')
